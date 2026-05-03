@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keur Yaayou Naby — Boutique de Tissus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nav:#6B3A2A;--nav2:#8B4E38;
+  --foot:#5A3020;
+  --gold:#C8941A;--gold2:#E0AE3A;--gold3:#F5E0A0;
+  --beige:#F5ECD8;--beige2:#EDE0C4;--beige3:#DDD0B0;
+  --paper:#FDFAF4;
+  --ink:#2C1A0A;--ink2:#4A2C14;--muted:#8B7355;--border:#D8C8A8;
+  --red:#B5000A;--green:#2D6A4F;
+  --radius:14px;--radius-sm:8px;
+}
+body{font-family:'Inter',sans-serif;background:var(--beige);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}
+
+/* NAV */
+.nav{background:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:64px;position:sticky;top:0;z-index:300;border-bottom:3px solid var(--gold2)}
+.nav-brand{display:flex;align-items:center;gap:11px;flex-shrink:0;cursor:pointer}
+.nav-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);background:#fff}
+.nav-brand-text .brand-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--gold3);display:block}
+.nav-brand-text .brand-tag{font-size:9px;color:rgba(245,224,160,.45);letter-spacing:2px;text-transform:uppercase;font-style:italic;display:block}
+.nav-center{display:flex;gap:3px}
+.nav-btn{background:none;border:none;color:rgba(255,255,255,.65);padding:7px 12px;border-radius:var(--radius-sm);cursor:pointer;font-size:13px;font-weight:500;font-family:'Inter',sans-serif;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{color:#fff;background:rgba(255,255,255,.1)}
+.nav-btn.active{color:var(--gold3)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.cart-pill{background:var(--gold2);color:var(--nav);border:none;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:600;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px;transition:all .2s}
+.cart-pill:hover{background:var(--gold3)}
+.cart-badge{background:var(--nav);color:var(--gold2);border-radius:50%;width:17px;height:17px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.user-pill{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;transition:all .2s;display:flex;align-items:center;gap:6px}
+.user-pill:hover{background:rgba(255,255,255,.18);color:#fff}
+.udot{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+
+/* VIEWS */
+.view{display:none}
+.view.active{display:block}
+
+/* HERO */
+.hero{background:var(--nav);padding:2.8rem 2rem 2.4rem;text-align:center;position:relative;overflow:hidden;border-bottom:4px solid var(--gold2)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-logo{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--gold2);display:block;margin:0 auto 1rem;position:relative;z-index:2}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold3);font-weight:700;position:relative;z-index:2;margin-bottom:.3rem}
+.hero-sub{font-style:italic;color:rgba(255,255,255,.5);font-size:13px;position:relative;z-index:2;margin-bottom:.4rem}
+.hero-tel{display:inline-flex;align-items:center;gap:7px;background:rgba(200,148,26,.18);border:1px solid rgba(224,174,58,.3);border-radius:20px;padding:5px 14px;color:var(--gold3);font-size:11.5px;font-weight:600;position:relative;z-index:2;margin-top:.4rem}
+
+/* FILTERS */
+.cat-strip{background:var(--paper);border-bottom:1px solid var(--border);padding:.8rem 1.5rem;display:flex;gap:7px;flex-wrap:wrap}
+.cat-pill{border:1.5px solid var(--border);background:#fff;color:var(--muted);padding:5px 13px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s}
+.cat-pill:hover{border-color:var(--nav2);color:var(--nav)}
+.cat-pill.active{background:var(--nav);color:var(--gold3);border-color:var(--nav);font-weight:600}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.1rem;padding:1.4rem}
+.pcard{background:var(--paper);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(107,58,42,.14)}
+.pcard-img{height:175px;overflow:hidden;position:relative;background:var(--beige2)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pcard:hover .pcard-img img{transform:scale(1.06)}
+.pcard-badge{position:absolute;top:9px;left:9px;background:var(--gold2);color:var(--foot);font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;z-index:2}
+.pcard-body{padding:.85rem .95rem .95rem}
+.pcard-cat{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--nav2);margin-bottom:3px}
+.pcard-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.25}
+.pcard-desc{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:9px}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between}
+.pcard-price{font-weight:700;font-size:.95rem;color:var(--nav)}
+.pcard-price small{font-size:9.5px;font-weight:400;color:var(--muted)}
+.add-btn{background:var(--nav);color:var(--gold3);border:none;padding:6px 13px;border-radius:var(--radius-sm);cursor:pointer;font-size:11px;font-weight:600;font-family:'Inter',sans-serif;transition:background .2s}
+.add-btn:hover{background:var(--nav2)}
+
+/* CART */
+.page-wrap{max-width:680px;margin:0 auto;padding:2rem 1.5rem}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--nav);margin-bottom:1.4rem;padding-bottom:.65rem;border-bottom:2px solid var(--gold2)}
+.citem{display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1rem;margin-bottom:.65rem}
+.citem-img{width:50px;height:50px;border-radius:var(--radius-sm);object-fit:cover;background:var(--beige2);flex-shrink:0}
+.citem-info{flex:1}
+.citem-name{font-weight:600;color:var(--ink2);font-size:13.5px}
+.citem-meta{font-size:11px;color:var(--muted)}
+.qty-row{display:flex;align-items:center;gap:6px}
+.qb{background:var(--beige2);border:1px solid var(--border);width:25px;height:25px;border-radius:5px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.qb:hover{background:var(--beige3)}
+.qn{font-weight:700;min-width:16px;text-align:center}
+.citem-price{font-weight:700;color:var(--nav);font-size:13px;min-width:82px;text-align:right}
+.rm-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:16px;padding:3px}
+.rm-btn:hover{color:var(--red)}
+.total-box{background:var(--beige2);border:1px solid var(--beige3);border-radius:var(--radius);padding:1rem 1.3rem;margin-top:.7rem}
+.total-row{display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;color:var(--muted)}
+.total-row.final{font-weight:700;font-size:1rem;color:var(--nav);margin-bottom:0;padding-top:6px;border-top:1px solid var(--beige3)}
+.oform{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;margin-top:1.2rem}
+.oform-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--nav);font-weight:700;margin-bottom:.9rem}
+.info-bar{background:#FFFBE6;border:1.5px solid var(--gold2);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;color:#7A5A00;display:flex;align-items:center;gap:7px;margin-bottom:.9rem;font-weight:500}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:.85rem}
+.fg label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.fg input,.fg textarea,.fg select{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;font-family:'Inter',sans-serif;color:var(--ink);background:var(--beige);outline:none;transition:border-color .2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--nav2)}
+.fg textarea{height:65px;resize:vertical}
+
+/* BUTTONS */
+.btn{background:var(--nav);color:var(--gold3);border:none;padding:11px 20px;border-radius:var(--radius-sm);cursor:pointer;font-size:13px;font-weight:600;font-family:'Inter',sans-serif;transition:background .2s;letter-spacing:.4px;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--nav2)}
+.btn-full{width:100%;justify-content:center}
+.btn-outline{background:transparent;color:var(--nav);border:1.5px solid var(--nav)}
+.btn-outline:hover{background:var(--nav);color:var(--gold3)}
+.btn-ghost{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-danger{background:#FDECEA;color:var(--red);border:none}
+.btn-danger:hover{background:#fad0ce}
+.btn-success{background:#D1F2EB;color:var(--green)}
+
+/* CARDS */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem}
+
+/* STATUS */
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600}
+.s-new{background:#D1F2EB;color:#0A6E50}
+.s-proc{background:#FEF9D9;color:#7A6200}
+.s-done{background:#E6F0FB;color:#1A5FA5}
+.s-cancel{background:#FDECEA;color:#B50000}
+.sdot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* LOGIN */
+.auth-screen{min-height:calc(100vh - 67px);display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--beige)}
+.auth-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:2.2rem;width:100%;max-width:390px}
+.auth-logo{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);display:block;margin:0 auto .9rem}
+.auth-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--nav);font-weight:700;text-align:center;margin-bottom:.25rem}
+.auth-sub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:1.5rem}
+.auth-tabs{display:flex;background:var(--beige2);border-radius:var(--radius-sm);padding:3px;margin-bottom:1.3rem;gap:3px}
+.auth-tab{flex:1;padding:7px;border:none;background:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.auth-tab.active{background:var(--paper);color:var(--nav);box-shadow:0 1px 4px rgba(107,58,42,.12)}
+.auth-section{display:none}
+.auth-section.active{display:block}
+.auth-err{background:#FDECEA;color:var(--red);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;margin-bottom:.9rem;display:none}
+.auth-err.show{display:block}
+.auth-ok{background:#D1F2EB;color:var(--green);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;margin-bottom:.9rem;display:none}
+.auth-ok.show{display:block}
+.divider{display:flex;align-items:center;gap:.8rem;margin:.9rem 0;color:var(--muted);font-size:11px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.link-btn{background:none;border:none;color:var(--nav);font-weight:600;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;text-decoration:underline}
+
+/* PROFILE */
+.profile-header{background:var(--nav);padding:2rem;text-align:center;border-bottom:3px solid var(--gold2)}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--nav);margin:0 auto .8rem;border:3px solid rgba(255,255,255,.2)}
+.profile-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold3);font-weight:700;margin-bottom:.2rem}
+.profile-meta{font-size:12px;color:rgba(255,255,255,.5)}
+.order-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;margin-bottom:.8rem}
+.order-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.order-id{font-weight:700;color:var(--nav);font-size:14px}
+.order-date{font-size:11px;color:var(--muted)}
+.order-items-preview{font-size:12px;color:var(--muted);margin-bottom:.6rem}
+.order-foot{display:flex;align-items:center;justify-content:space-between}
+.order-total{font-weight:700;color:var(--nav);font-size:13px}
+.tabs-row{display:flex;gap:.6rem;margin-bottom:1.2rem}
+.tab-btn{background:var(--beige2);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer;font-size:12px;font-weight:600;font-family:'Inter',sans-serif;transition:all .2s}
+.tab-btn.active{background:var(--nav);color:var(--gold3);border-color:var(--nav)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* ADMIN */
+.admin-wrap{display:grid;grid-template-columns:195px 1fr;min-height:calc(100vh - 67px)}
+.admin-side{background:var(--ink2)}
+.aside-head{padding:1.1rem;border-bottom:1px solid rgba(255,255,255,.07);text-align:center}
+.aside-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);display:block;margin:0 auto .5rem}
+.aside-brand{font-family:'Cormorant Garamond',serif;font-size:.88rem;color:var(--gold3);font-weight:700;line-height:1.2}
+.aside-sub{font-size:9.5px;color:rgba(255,255,255,.28);margin-top:1px}
+.aside-item{padding:9px 1.1rem;color:rgba(255,255,255,.52);cursor:pointer;font-size:12.5px;font-weight:500;transition:all .2s;border-left:3px solid transparent;display:flex;align-items:center;gap:8px;font-family:'Inter',sans-serif}
+.aside-item:hover,.aside-item.active{color:#fff;background:rgba(255,255,255,.06);border-left-color:var(--gold2)}
+.aside-sep{border-top:1px solid rgba(255,255,255,.07);margin:.5rem 0}
+.admin-body{padding:1.6rem;background:var(--beige)}
+.admin-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem}
+.admin-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--nav)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.9rem;margin-bottom:1.6rem}
+.stat{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold2)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.stat-val{font-size:1.6rem;font-weight:700;color:var(--nav);font-family:'Cormorant Garamond',serif}
+.atable{width:100%;background:var(--paper);border-radius:var(--radius);border:1px solid var(--border);border-collapse:separate;border-spacing:0;overflow:hidden}
+.atable thead tr{background:var(--beige2)}
+.atable th{text-align:left;padding:9px 11px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}
+.atable td{padding:9px 11px;font-size:12.5px;border-bottom:1px solid var(--border);vertical-align:middle}
+.atable tr:last-child td{border-bottom:none}
+.atable tr:hover td{background:var(--beige)}
+.tthumb{width:34px;height:34px;border-radius:6px;object-fit:cover;background:var(--beige2)}
+
+/* ABOUT */
+.about-wrap{max-width:760px;margin:0 auto;padding:2.5rem 1.5rem}
+.about-hero{background:var(--nav);border-radius:var(--radius);padding:2.2rem;text-align:center;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.about-hero svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.about-logo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold2);display:block;margin:0 auto .8rem;position:relative;z-index:2}
+.about-h1{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold3);font-weight:700;position:relative;z-index:2;margin-bottom:.3rem}
+.about-tagline{font-style:italic;color:rgba(255,255,255,.5);font-size:13px;position:relative;z-index:2}
+.about-sec{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.1rem;position:relative}
+.about-sec-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--nav);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.about-sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.about-text{font-size:13.5px;color:var(--ink2);line-height:1.8}
+.about-text p{margin-bottom:.7rem}
+.about-text p:last-child{margin-bottom:0}
+.edit-btn-abs{position:absolute;top:1rem;right:1rem}
+.val-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.9rem}
+.val-card{background:var(--beige);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.9rem;text-align:center}
+.val-icon{font-size:1.5rem;margin-bottom:.35rem}
+.val-title{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--nav)}
+.val-desc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:.25rem}
+.info-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-lbl{color:var(--muted);font-size:11.5px;min-width:90px;font-weight:600}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:400;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--paper);border-radius:var(--radius);padding:1.7rem;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;border-top:4px solid var(--nav)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--nav);font-weight:700}
+.modal-x{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted)}
+.img-upload{border:2px dashed var(--border);border-radius:var(--radius);padding:1.1rem;text-align:center;cursor:pointer;position:relative;overflow:hidden;margin-bottom:.85rem;background:var(--beige)}
+.img-upload:hover{border-color:var(--nav2)}
+.img-preview{width:100%;height:120px;object-fit:cover;border-radius:var(--radius-sm);display:none;margin-bottom:.5rem}
+
+/* FOOTER */
+.kyn-footer{background:var(--foot);padding:2.2rem 2rem 1.4rem}
+.footer-inner{max-width:800px;margin:0 auto}
+.footer-logo-col{text-align:center;padding-bottom:1.2rem;border-bottom:1px solid rgba(200,148,26,.2);margin-bottom:1.2rem}
+.footer-logo{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);margin:0 auto .6rem;display:block}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold3);font-weight:700}
+.footer-tagline{font-size:11px;color:rgba(255,255,255,.3);font-style:italic;margin-top:2px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.f-sec h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:10px;font-weight:600}
+.f-item{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:12.5px;color:rgba(255,255,255,.65)}
+.f-ico{width:27px;height:27px;border-radius:var(--radius-sm);background:rgba(200,148,26,.13);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.f-social{display:flex;align-items:center;gap:9px;font-size:12.5px;color:rgba(255,255,255,.6);padding:5px 7px;border-radius:var(--radius-sm);transition:background .2s;cursor:pointer;margin-bottom:3px}
+.f-social:hover{background:rgba(255,255,255,.07);color:#fff}
+.s-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wa{background:#25D366}.fb{background:#1877F2}.ig{background:#E1306C}.tt{background:#111}
+.footer-bottom{text-align:center;border-top:1px solid rgba(255,255,255,.06);padding-top:.9rem;margin-top:1.2rem;font-size:11px;color:rgba(255,255,255,.2)}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--nav);color:var(--gold3);padding:10px 17px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;z-index:999;transform:translateY(100px);opacity:0;transition:all .3s;pointer-events:none;border-left:4px solid var(--gold2)}
+.toast.show{transform:translateY(0);opacity:1}
+.success-wrap{text-align:center;padding:4rem 2rem}
+.success-circle{width:62px;height:62px;background:var(--beige2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:24px;border:3px solid var(--nav2)}
+.edit-area{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px;font-size:13.5px;font-family:'Inter',sans-serif;color:var(--ink);background:var(--beige);width:100%;resize:vertical;outline:none;line-height:1.75;transition:border-color .2s}
+.edit-area:focus{border-color:var(--nav2)}
+.empty-state{text-align:center;padding:3rem 2rem;color:var(--muted)}
+.empty-state .ei{font-size:2.5rem;margin-bottom:.8rem}
+.badge-cat{background:var(--beige2);color:var(--nav);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ██ NAV ██ -->
+<nav class="nav">
+  <div class="nav-brand" onclick="goShop()">
+    <img class="nav-logo" src="logo.jpeg" alt="KYN" onerror="this.style.display='none'">
+    <div class="nav-brand-text">
+      <span class="brand-name">Keur Yaayou Naby</span>
+      <span class="brand-tag">Des mètres de tissu, des kilomètres d'idées</span>
+    </div>
+  </div>
+  <div class="nav-center" id="navCenter">
+    <button class="nav-btn active" onclick="showView('shop')">Boutique</button>
+    <button class="nav-btn" onclick="showView('cart')">Panier</button>
+    <button class="nav-btn" onclick="showView('about')">À propos</button>
+  </div>
+  <div class="nav-right">
+    <button class="cart-pill" onclick="showView('cart')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="user-pill" id="userPill" onclick="onUserPill()">
+      <span class="udot"></span>
+      <span id="userPillTxt">Connexion</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ██ BOUTIQUE ██ -->
+<div class="view active" id="view-shop">
+  <div class="hero">
+    <svg viewBox="0 0 680 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,0 200,0 0,110" fill="rgba(200,148,26,0.08)"/>
+      <polygon points="680,0 680,190 460,0" fill="rgba(200,148,26,0.08)"/>
+      <polygon points="0,260 340,170 680,260" fill="rgba(0,0,0,0.09)"/>
+    </svg>
+    <img class="hero-logo" src="logo.jpeg" alt="KYN" onerror="this.style.display='none'">
+    <h1>Keur Yaayou Naby</h1>
+    <p class="hero-sub">Des mètres de tissu, des kilomètres d'idées</p>
+    <div class="hero-tel">📞 773 017 244 &nbsp;|&nbsp; 707 557 735 · Dakar, Sénégal</div>
+  </div>
+  <div class="cat-strip">
+    <button class="cat-pill active" onclick="filterCat('Tous',this)">Tous</button>
+    <button class="cat-pill" onclick="filterCat('Wax',this)">Wax</button>
+    <button class="cat-pill" onclick="filterCat('Bazin',this)">Bazin</button>
+    <button class="cat-pill" onclick="filterCat('Getzner',this)">Getzner</button>
+    <button class="cat-pill" onclick="filterCat('Bogolan',this)">Bogolan</button>
+    <button class="cat-pill" onclick="filterCat('Satin',this)">Satin</button>
+    <button class="cat-pill" onclick="filterCat('Brodé',this)">Brodé</button>
+  </div>
+  <div class="products" id="productsGrid"></div>
+  <footer class="kyn-footer">
+    <div class="footer-inner">
+      <div class="footer-logo-col">
+        <img class="footer-logo" src="logo.jpeg" alt="KYN" onerror="this.style.display='none'">
+        <div class="footer-name">Keur Yaayou Naby</div>
+        <div class="footer-tagline">Des mètres de tissu, des kilomètres d'idées</div>
+      </div>
+      <div class="footer-grid">
+        <div class="f-sec">
+          <h4>Contacts</h4>
+          <div class="f-item"><div class="f-ico">📞</div>773 017 244</div>
+          <div class="f-item"><div class="f-ico">📞</div>707 557 735</div>
+          <div class="f-item"><div class="f-ico">📍</div>Dakar, Sénégal</div>
+        </div>
+        <div class="f-sec">
+          <h4>Réseaux sociaux</h4>
+          <div class="f-social"><div class="s-ico wa">💬</div>WhatsApp : 773 017 244</div>
+          <div class="f-social"><div class="s-ico fb">f</div>Facebook : Keur Yaayou Naby</div>
+          <div class="f-social"><div class="s-ico ig">📷</div>Instagram : @keuryaayounaby</div>
+          <div class="f-social"><div class="s-ico tt">♪</div>TikTok : @keuryaayounaby</div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 Keur Yaayou Naby · Dakar, Sénégal · Tous droits réservés</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ██ PANIER ██ -->
+<div class="view" id="view-cart">
+  <div class="page-wrap">
+    <h2 class="page-title">Mon panier</h2>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- ██ CONNEXION ██ -->
+<div class="view" id="view-login">
+  <div class="auth-screen">
+    <div class="auth-card">
+      <img class="auth-logo" src="logo.jpeg" alt="KYN" onerror="this.style.display='none'">
+      <div class="auth-title">Connexion</div>
+      <div class="auth-sub">Connectez-vous ou créez un compte</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Se connecter</button>
+        <button class="auth-tab" onclick="switchAuthTab('register')">Créer un compte</button>
+      </div>
+      <!-- LOGIN -->
+      <div class="auth-section active" id="tab-login">
+        <div class="auth-err" id="loginErr">Identifiants incorrects.</div>
+        <div class="fg"><label>Téléphone</label><input id="loginPhone" placeholder="+221 7X XXX XX XX" autocomplete="username"></div>
+        <div class="fg"><label>Mot de passe</label><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+        <button class="btn btn-full" onclick="doLogin()">Se connecter</button>
+        <div class="divider">ou</div>
+        <button class="btn btn-outline btn-full" onclick="doGuestLogin()">Continuer en invité</button>
+      </div>
+      <!-- REGISTER -->
+      <div class="auth-section" id="tab-register">
+        <div class="auth-err" id="regErr">Ce numéro est déjà utilisé.</div>
+        <div class="auth-ok" id="regOk">Compte créé ! Vous pouvez vous connecter.</div>
+        <div class="frow">
+          <div class="fg"><label>Prénom</label><input id="regFirst" placeholder="Fatou"></div>
+          <div class="fg"><label>Nom</label><input id="regLast" placeholder="Diallo"></div>
+        </div>
+        <div class="fg"><label>Téléphone</label><input id="regPhone" placeholder="+221 7X XXX XX XX"></div>
+        <div class="fg"><label>Adresse (optionnel)</label><input id="regAddr" placeholder="Médina, Dakar"></div>
+        <div class="fg"><label>Mot de passe</label><input id="regPass" type="password" placeholder="Minimum 6 caractères" autocomplete="new-password"></div>
+        <button class="btn btn-full" onclick="doRegister()">Créer mon compte</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ██ PROFIL CLIENT ██ -->
+<div class="view" id="view-profile">
+  <div class="profile-header">
+    <div class="profile-avatar" id="profileAvatar">?</div>
+    <div class="profile-name" id="profileName">—</div>
+    <div class="profile-meta" id="profileMeta">—</div>
+  </div>
+  <div class="page-wrap">
+    <div class="tabs-row">
+      <button class="tab-btn active" onclick="switchProfileTab('orders')">Mes commandes</button>
+      <button class="tab-btn" onclick="switchProfileTab('settings')">Mes coordonnées</button>
+    </div>
+    <!-- ORDERS TAB -->
+    <div class="tab-pane active" id="ptab-orders">
+      <div id="myOrders"></div>
+    </div>
+    <!-- SETTINGS TAB -->
+    <div class="tab-pane" id="ptab-settings">
+      <div class="card">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--nav);font-weight:700;margin-bottom:1rem">Modifier mes coordonnées</h3>
+        <div class="frow">
+          <div class="fg"><label>Prénom</label><input id="editFirst" placeholder="Prénom"></div>
+          <div class="fg"><label>Nom</label><input id="editLast" placeholder="Nom"></div>
+        </div>
+        <div class="fg"><label>Téléphone</label><input id="editPhone" placeholder="+221 7X XXX XX XX"></div>
+        <div class="fg"><label>Adresse</label><input id="editAddr" placeholder="Médina, Dakar"></div>
+        <div class="fg"><label>Nouveau mot de passe (laisser vide pour ne pas changer)</label><input id="editPass" type="password" placeholder="••••••••"></div>
+        <div style="display:flex;gap:.8rem;margin-top:.5rem">
+          <button class="btn" onclick="saveProfile()">Enregistrer</button>
+          <button class="btn btn-danger btn-sm" onclick="doLogout()">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ██ À PROPOS ██ -->
+<div class="view" id="view-about">
+  <div class="about-wrap">
+    <div class="about-hero">
+      <svg viewBox="0 0 680 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,0 180,0 0,100" fill="rgba(200,148,26,0.08)"/>
+        <polygon points="680,0 680,160 500,0" fill="rgba(200,148,26,0.08)"/>
+      </svg>
+      <img class="about-logo" src="logo.jpeg" alt="KYN" onerror="this.style.display='none'">
+      <h1 class="about-h1">À propos de nous</h1>
+      <p class="about-tagline">Des mètres de tissu, des kilomètres d'idées</p>
+    </div>
+    <div class="about-sec">
+      <div class="edit-btn-abs" id="editStoryBtn" style="display:none">
+        <button class="btn btn-sm btn-outline" onclick="startEdit('story')">✏ Modifier</button>
+      </div>
+      <div class="about-sec-title">Notre histoire</div>
+      <div class="about-text" id="storyDisplay">
+        <p>Keur Yaayou Naby est née d'une passion profonde pour les tissus africains et la mode sénégalaise. Fondée à Dakar, notre boutique porte le nom de « la maison de Yaayou Naby » — une référence affectueuse à la matriarche qui a inspiré cette aventure par son amour du beau tissu et son élégance naturelle.</p>
+        <p>Depuis nos débuts, nous proposons une sélection soigneuse des plus beaux tissus : wax hollandais, bazin riche brodé, getzner d'importation, bogolan ancestral, satins de cérémonie et étoffes brodées pour les grandes occasions.</p>
+        <p>Notre boutique en ligne vous permet de commander depuis chez vous avec paiement à la livraison — nous croyons en la confiance et la simplicité.</p>
+      </div>
+      <textarea class="edit-area" id="storyEdit" style="display:none;min-height:150px"></textarea>
+      <div id="storyActions" style="display:none;gap:.7rem;margin-top:.7rem"></div>
+    </div>
+    <div class="about-sec">
+      <div class="about-sec-title">Nos valeurs</div>
+      <div class="val-grid">
+        <div class="val-card"><div class="val-icon">🧵</div><div class="val-title">Qualité</div><div class="val-desc">Sélection rigoureuse des meilleurs tissus</div></div>
+        <div class="val-card"><div class="val-icon">🤝</div><div class="val-title">Confiance</div><div class="val-desc">Paiement à la livraison, zéro risque</div></div>
+        <div class="val-card"><div class="val-icon">🌍</div><div class="val-title">Authenticité</div><div class="val-desc">Tissus africains et d'importation vérifiés</div></div>
+        <div class="val-card"><div class="val-icon">✨</div><div class="val-title">Élégance</div><div class="val-desc">Des étoffes pour sublimer chaque tenue</div></div>
+      </div>
+    </div>
+    <div class="about-sec">
+      <div class="edit-btn-abs" id="editMissionBtn" style="display:none">
+        <button class="btn btn-sm btn-outline" onclick="startEdit('mission')">✏ Modifier</button>
+      </div>
+      <div class="about-sec-title">Notre mission</div>
+      <div class="about-text" id="missionDisplay">
+        <p>Chez Keur Yaayou Naby, notre mission est de rendre accessibles les plus beaux tissus à toutes les femmes et tous les hommes qui aiment s'habiller avec élégance et fierté.</p>
+        <p>Nous travaillons en direct avec nos fournisseurs pour garantir des prix justes, des matières authentiques et un service de proximité du choix jusqu'à la livraison.</p>
+      </div>
+      <textarea class="edit-area" id="missionEdit" style="display:none;min-height:120px"></textarea>
+      <div id="missionActions" style="display:none;gap:.7rem;margin-top:.7rem"></div>
+    </div>
+    <div class="about-sec">
+      <div class="about-sec-title">Nos coordonnées</div>
+      <div class="info-row"><span class="info-lbl">Boutique</span><span>Keur Yaayou Naby</span></div>
+      <div class="info-row"><span class="info-lbl">Localisation</span><span>Dakar, Sénégal</span></div>
+      <div class="info-row"><span class="info-lbl">Tél. 1</span><span>773 017 244</span></div>
+      <div class="info-row"><span class="info-lbl">Tél. 2</span><span>707 557 735</span></div>
+      <div class="info-row"><span class="info-lbl">Livraison</span><span>Dakar et banlieue</span></div>
+      <div class="info-row"><span class="info-lbl">Paiement</span><span>À la livraison / en boutique</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ██ ADMIN ██ -->
+<div class="view" id="view-admin">
+  <div class="admin-wrap">
+    <div class="admin-side">
+      <div class="aside-head">
+        <img class="aside-logo" src="logo.jpeg" alt="" onerror="this.style.display='none'">
+        <div class="aside-brand">Keur Yaayou Naby</div>
+        <div class="aside-sub">Espace administrateur</div>
+      </div>
+      <div class="aside-item active" onclick="showAdminSec('dashboard',this)">📊 Tableau de bord</div>
+      <div class="aside-item" onclick="showAdminSec('products',this)">🧵 Produits</div>
+      <div class="aside-item" onclick="showAdminSec('orders',this)">📦 Commandes</div>
+      <div class="aside-item" onclick="showAdminSec('clients',this)">👥 Clients</div>
+      <div class="aside-item" onclick="showAdminSec('about_edit',this)">✏ Page À propos</div>
+      <div class="aside-sep"></div>
+      <div class="aside-item" onclick="doLogout()">🚪 Déconnexion</div>
+    </div>
+    <div class="admin-body" id="adminBody"></div>
+  </div>
+</div>
+
+<!-- MODAL PRODUIT -->
+<div class="modal-bg" id="prodModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 class="modal-title" id="modalTitle">Ajouter un tissu</h3>
+      <button class="modal-x" onclick="closeProdModal()">✕</button>
+    </div>
+    <div class="img-upload" onclick="document.getElementById('photoInput').click()">
+      <input type="file" id="photoInput" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%" onchange="previewPhoto(event)">
+      <img id="photoPreview" class="img-preview" alt="">
+      <div id="uploadPrompt">
+        <div style="font-size:2rem;margin-bottom:.4rem">📸</div>
+        <div style="font-size:12px;color:var(--muted)">Cliquez pour ajouter une photo</div>
+        <div style="font-size:10.5px;color:#bbb;margin-top:2px">JPG, PNG, WEBP</div>
+      </div>
+    </div>
+    <div class="fg"><label>Nom du tissu</label><input id="mName" placeholder="ex: Getzner Blanc Luxe"></div>
+    <div class="frow" style="margin-bottom:.85rem">
+      <div class="fg" style="margin-bottom:0"><label>Catégorie</label>
+        <select id="mCat"><option>Wax</option><option>Bazin</option><option>Getzner</option><option>Bogolan</option><option>Satin</option><option>Brodé</option></select>
+      </div>
+      <div class="fg" style="margin-bottom:0"><label>Prix (FCFA/m)</label><input type="number" id="mPrice" placeholder="5000"></div>
+    </div>
+    <div class="fg"><label>Description</label><textarea id="mDesc" placeholder="Description..."></textarea></div>
+    <div class="fg"><label>Stock (mètres)</label><input type="number" id="mStock" placeholder="30"></div>
+    <button class="btn btn-full" onclick="saveProd()">Enregistrer le tissu</button>
+  </div>
+</div>
+
+<!-- MODAL DÉTAIL COMMANDE -->
+<div class="modal-bg" id="ordModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 class="modal-title">Détails de la commande</h3>
+      <button class="modal-x" onclick="closeModal('ordModal')">✕</button>
+    </div>
+    <div id="ordModalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// ██  BASE DE DONNÉES LOCALE (localStorage)
+//     En production → remplacer par appels API backend
+// ═══════════════════════════════════════════════════════
+
+const DB = {
+  // Hachage simple du mot de passe (côté client uniquement)
+  // En prod : bcrypt côté serveur
+  hash(str){ let h=0;for(let c of str){h=((h<<5)-h)+c.charCodeAt(0);h|=0;}return h.toString(36) },
+
+  getUsers(){ try{return JSON.parse(localStorage.getItem('kyn_users')||'[]')}catch{return[]} },
+  saveUsers(u){ localStorage.setItem('kyn_users', JSON.stringify(u)) },
+
+  getProducts(){ try{return JSON.parse(localStorage.getItem('kyn_products')||'null')}catch{return null} },
+  saveProducts(p){ localStorage.setItem('kyn_products', JSON.stringify(p)) },
+
+  getOrders(){ try{return JSON.parse(localStorage.getItem('kyn_orders')||'[]')}catch{return[]} },
+  saveOrders(o){ localStorage.setItem('kyn_orders', JSON.stringify(o)) },
+
+  getAbout(){ try{return JSON.parse(localStorage.getItem('kyn_about')||'null')}catch{return null} },
+  saveAbout(a){ localStorage.setItem('kyn_about', JSON.stringify(a)) },
+
+  getSession(){ try{return JSON.parse(sessionStorage.getItem('kyn_session')||'null')}catch{return null} },
+  saveSession(s){ sessionStorage.setItem('kyn_session', JSON.stringify(s)) },
+  clearSession(){ sessionStorage.removeItem('kyn_session') },
+
+  sanitize(str){ return String(str).replace(/[<>"'`]/g,'').trim().slice(0,500) },
+  sanitizePass(p){ return p.length>=6 && p.length<=100 }
+};
+
+// ═══════════════════════════════════════════════════════
+// ██  ÉTAT GLOBAL
+// ═══════════════════════════════════════════════════════
+const ADMIN_CREDS = { login:'admin', passHash: DB.hash('kyn2025') };
+
+const DEFAULT_IMGS = {
+  Wax:'https://images.unsplash.com/photo-1594938298603-c8148c4b4057?w=500&q=80',
+  Bazin:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80',
+  Getzner:'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&q=80',
+  Bogolan:'https://images.unsplash.com/photo-1604147706283-d7119b5b822c?w=500&q=80',
+  Satin:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80',
+  Brodé:'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=500&q=80'
+};
+
+const DEFAULT_PRODUCTS = [
+  {id:1,name:'Wax Soleil de Dakar',cat:'Wax',price:4500,desc:'Wax hollandais aux motifs solaires, couleurs vives.',img:'',stock:40,badge:'Populaire'},
+  {id:2,name:'Bazin Brodé Royal',cat:'Bazin',price:7500,desc:'Bazin riche brodé à la main, parfait pour cérémonies.',img:'',stock:25,badge:'Premium'},
+  {id:3,name:'Getzner Blanc Luxe',cat:'Getzner',price:6500,desc:"Getzner authentique d'origine autrichienne.",img:'',stock:30,badge:'Nouveau'},
+  {id:4,name:'Getzner Damassé Or',cat:'Getzner',price:8000,desc:'Getzner damassé aux reflets dorés.',img:'',stock:18,badge:'Premium'},
+  {id:5,name:'Bogolan Traditionnel',cat:'Bogolan',price:3500,desc:"Bogolan ancestral teint à l'argile.",img:'',stock:35},
+  {id:6,name:'Wax Tie & Dye',cat:'Wax',price:3800,desc:'Wax tie-and-dye aux dégradés uniques.',img:'',stock:30},
+  {id:7,name:'Satin Cérémonie',cat:'Satin',price:5500,desc:'Satin brillant pour tenues de fête.',img:'',stock:20},
+  {id:8,name:'Bazin Léger Été',cat:'Bazin',price:4200,desc:'Bazin léger pour le quotidien sénégalais.',img:'',stock:55},
+];
+
+let products = DB.getProducts() || DEFAULT_PRODUCTS;
+let orders = DB.getOrders();
+let users = DB.getUsers();
+let cart = [];
+let currentUser = DB.getSession();
+let nextProdId = Math.max(...products.map(p=>p.id), 0) + 1;
+let editingProdId = null;
+let pendingPhoto = '';
+
+// ═══════════════════════════════════════════════════════
+// ██  NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showView(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  // Sync nav buttons
+  const navMap = {shop:0,cart:1,about:2};
+  document.querySelectorAll('#navCenter .nav-btn').forEach((b,i)=>b.classList.toggle('active',navMap[v]===i));
+  if(v==='shop') renderProducts('Tous');
+  if(v==='cart') renderCart();
+  if(v==='admin') showAdminSec('dashboard',document.querySelector('.aside-item'));
+  if(v==='profile'){ renderProfile(); }
+  if(v==='about') refreshAboutBtns();
+}
+
+function goShop(){ showView('shop'); }
+
+function updateNavUI(){
+  const pill = document.getElementById('userPill');
+  const txt = document.getElementById('userPillTxt');
+  const nc = document.getElementById('navCenter');
+  if(!currentUser){
+    txt.textContent = 'Connexion';
+    nc.innerHTML = `<button class="nav-btn" onclick="showView('shop')">Boutique</button>
+      <button class="nav-btn" onclick="showView('cart')">Panier</button>
+      <button class="nav-btn" onclick="showView('about')">À propos</button>`;
+  } else if(currentUser.type==='admin'){
+    txt.textContent = 'Admin ↗';
+    nc.innerHTML = `<button class="nav-btn" onclick="showView('shop')">Boutique</button>
+      <button class="nav-btn" onclick="showView('cart')">Panier</button>
+      <button class="nav-btn" onclick="showView('about')">À propos</button>
+      <button class="nav-btn" onclick="showView('admin')">Admin</button>`;
+  } else {
+    const name = currentUser.firstName || currentUser.name || 'Moi';
+    txt.textContent = name;
+    nc.innerHTML = `<button class="nav-btn" onclick="showView('shop')">Boutique</button>
+      <button class="nav-btn" onclick="showView('cart')">Panier</button>
+      <button class="nav-btn" onclick="showView('about')">À propos</button>
+      <button class="nav-btn" onclick="showView('profile')">Mon compte</button>`;
+  }
+  refreshAboutBtns();
+}
+
+function onUserPill(){
+  if(!currentUser) showView('login');
+  else if(currentUser.type==='admin') showView('admin');
+  else showView('profile');
+}
+
+function refreshAboutBtns(){
+  const show = currentUser?.type==='admin';
+  ['editStoryBtn','editMissionBtn'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display = show?'block':'none';
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  AUTHENTIFICATION
+// ═══════════════════════════════════════════════════════
+function switchAuthTab(tab){
+  document.querySelectorAll('.auth-tab').forEach((t,i)=>t.classList.toggle('active',['login','register'][i]===tab));
+  document.getElementById('tab-login').classList.toggle('active',tab==='login');
+  document.getElementById('tab-register').classList.toggle('active',tab==='register');
+  ['loginErr','regErr','regOk'].forEach(id=>document.getElementById(id).classList.remove('show'));
+}
+
+function doLogin(){
+  const phone = DB.sanitize(document.getElementById('loginPhone').value);
+  const pass = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  err.classList.remove('show');
+  // Check admin
+  if(phone===ADMIN_CREDS.login && DB.hash(pass)===ADMIN_CREDS.passHash){
+    currentUser={type:'admin'};
+    DB.saveSession(currentUser);
+    updateNavUI(); showView('admin'); toast('Bienvenue Admin !'); return;
+  }
+  // Check client
+  const user = users.find(u=>u.phone===phone && u.passHash===DB.hash(pass));
+  if(!user){ err.classList.add('show'); return; }
+  currentUser={type:'client', id:user.id, firstName:user.firstName, lastName:user.lastName, phone:user.phone, addr:user.addr};
+  DB.saveSession(currentUser);
+  updateNavUI(); showView('shop'); toast('Bienvenue, '+user.firstName+' !');
+}
+
+function doRegister(){
+  const first=DB.sanitize(document.getElementById('regFirst').value);
+  const last=DB.sanitize(document.getElementById('regLast').value);
+  const phone=DB.sanitize(document.getElementById('regPhone').value);
+  const addr=DB.sanitize(document.getElementById('regAddr').value);
+  const pass=document.getElementById('regPass').value;
+  const err=document.getElementById('regErr');
+  const ok=document.getElementById('regOk');
+  err.classList.remove('show'); ok.classList.remove('show');
+  if(!first||!phone||!pass){ err.textContent='Remplissez les champs obligatoires.'; err.classList.add('show'); return; }
+  if(!DB.sanitizePass(pass)){ err.textContent='Mot de passe : minimum 6 caractères.'; err.classList.add('show'); return; }
+  users=DB.getUsers();
+  if(users.find(u=>u.phone===phone)){ err.textContent='Ce numéro est déjà utilisé.'; err.classList.add('show'); return; }
+  const newUser={id:'U'+Date.now(), firstName:first, lastName:last, phone, addr, passHash:DB.hash(pass), createdAt:new Date().toLocaleDateString('fr-SN')};
+  users.push(newUser); DB.saveUsers(users);
+  ok.classList.add('show');
+  setTimeout(()=>switchAuthTab('login'),1500);
+}
+
+function doGuestLogin(){
+  currentUser={type:'guest', name:'Invité'};
+  DB.saveSession(currentUser);
+  updateNavUI(); showView('shop'); toast('Navigation en mode invité');
+}
+
+function doLogout(){
+  currentUser=null; DB.clearSession();
+  updateNavUI(); showView('shop'); toast('Déconnecté');
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  PRODUITS
+// ═══════════════════════════════════════════════════════
+function imgFor(p){ return p.img || DEFAULT_IMGS[p.cat] || DEFAULT_IMGS.Wax }
+
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderProducts(cat);
+}
+
+function renderProducts(filter){
+  const g=document.getElementById('productsGrid');
+  const list=filter==='Tous'?products:products.filter(p=>p.cat===filter);
+  if(!list.length){g.innerHTML=`<div style="grid-column:1/-1;padding:3rem;text-align:center;color:var(--muted)">Aucun produit.</div>`;return}
+  g.innerHTML=list.map(p=>`
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="${imgFor(p)}" alt="${p.name}" onerror="this.src='${DEFAULT_IMGS.Wax}'">
+        ${p.badge?`<span class="pcard-badge">${p.badge}</span>`:''}
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">${p.cat}</div>
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-desc">${p.desc}</div>
+        <div class="pcard-foot">
+          <div class="pcard-price">${p.price.toLocaleString()} FCFA <small>/m</small></div>
+          <button class="add-btn" onclick="addToCart(${p.id})">+ Ajouter</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  PANIER
+// ═══════════════════════════════════════════════════════
+function totalCart(){ return cart.reduce((s,i)=>s+i.price*i.qty,0) }
+function updateBadge(){ document.getElementById('cartBadge').textContent=cart.reduce((s,i)=>s+i.qty,0) }
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++; else cart.push({...p,qty:1});
+  updateBadge(); toast('✓ '+p.name+' ajouté !');
+}
+
+function renderCart(){
+  const el=document.getElementById('cartContent');
+  if(!cart.length){
+    el.innerHTML=`<div class="empty-state"><div class="ei">🛒</div><p>Votre panier est vide</p><br><button class="btn" onclick="showView('shop')">Découvrir nos tissus</button></div>`;
+    return;
+  }
+  const u=currentUser;
+  const prefill={name:(u?.firstName?(u.firstName+' '+(u.lastName||'')).trim():(u?.name||'')), phone:u?.phone||''};
+  el.innerHTML=cart.map(i=>`
+    <div class="citem">
+      <img class="citem-img" src="${imgFor(i)}" alt="${i.name}">
+      <div class="citem-info">
+        <div class="citem-name">${i.name}</div>
+        <div class="citem-meta">${i.cat} · ${i.price.toLocaleString()} FCFA/m</div>
+      </div>
+      <div class="qty-row">
+        <button class="qb" onclick="chQty(${i.id},-1)">−</button>
+        <span class="qn">${i.qty}</span>
+        <button class="qb" onclick="chQty(${i.id},1)">+</button>
+      </div>
+      <div class="citem-price">${(i.price*i.qty).toLocaleString()} FCFA</div>
+      <button class="rm-btn" onclick="rmCart(${i.id})">✕</button>
+    </div>`).join('')+`
+  <div class="total-box">
+    <div class="total-row"><span>Sous-total</span><span>${totalCart().toLocaleString()} FCFA</span></div>
+    <div class="total-row final"><span>Total estimé</span><span>${totalCart().toLocaleString()} FCFA</span></div>
+  </div>
+  <div class="oform">
+    <div class="oform-title">Informations de livraison</div>
+    <div class="info-bar">💛 Paiement à la livraison — aucun paiement en ligne requis.</div>
+    <div class="frow">
+      <div class="fg"><label>Nom complet</label><input id="oName" placeholder="Fatou Diallo" value="${prefill.name}"></div>
+      <div class="fg"><label>Téléphone</label><input id="oPhone" placeholder="+221 7X XXX XX XX" value="${prefill.phone}"></div>
+    </div>
+    <div class="fg"><label>Quartier / Ville</label><input id="oCity" placeholder="Médina, Dakar" value="${u?.addr||''}"></div>
+    <div class="fg"><label>Adresse complète</label><textarea id="oAddr" placeholder="Rue, repère..."></textarea></div>
+    <div class="fg"><label>Notes (optionnel)</label><textarea id="oNote" placeholder="Couleurs, instructions..."></textarea></div>
+    <button class="btn btn-full" onclick="submitOrder()">✓ Confirmer la commande</button>
+  </div>`;
+}
+
+function chQty(id,d){
+  const i=cart.find(x=>x.id===id); if(!i)return;
+  i.qty+=d; if(i.qty<=0)cart=cart.filter(x=>x.id!==id);
+  updateBadge(); renderCart();
+}
+function rmCart(id){ cart=cart.filter(x=>x.id!==id); updateBadge(); renderCart(); }
+function gv(id){ return document.getElementById(id)?.value.trim()||'' }
+
+function submitOrder(){
+  const name=gv('oName'), phone=gv('oPhone'), city=gv('oCity');
+  if(!name||!phone||!city){ toast('⚠️ Remplissez les champs requis'); return; }
+  // Sécurité: sanitize
+  const order={
+    id:'CMD-'+Date.now().toString(36).toUpperCase(),
+    clientId: currentUser?.id||null,
+    clientName: DB.sanitize(name),
+    phone: DB.sanitize(phone),
+    city: DB.sanitize(city),
+    addr: DB.sanitize(gv('oAddr')),
+    note: DB.sanitize(gv('oNote')),
+    items: cart.map(i=>({id:i.id,name:i.name,cat:i.cat,price:i.price,qty:i.qty,img:i.img})),
+    total: totalCart(),
+    status:'Nouvelle',
+    date: new Date().toLocaleDateString('fr-SN'),
+    timestamp: Date.now()
+  };
+  orders=DB.getOrders(); orders.push(order); DB.saveOrders(orders);
+  cart=[]; updateBadge();
+  document.getElementById('cartContent').innerHTML=`<div class="success-wrap">
+    <div class="success-circle">✓</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--nav);margin-bottom:.5rem">Commande confirmée !</h2>
+    <p style="color:var(--muted);margin-bottom:.4rem">N° <strong>${order.id}</strong></p>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:1.5rem">Nous vous contacterons au <strong>${phone}</strong>. Jerëjëf !</p>
+    <button class="btn" onclick="showView('shop')">Continuer les achats</button>
+    ${currentUser?.type==='client'?`<button class="btn btn-outline" style="margin-top:.6rem" onclick="showView('profile')">Voir mes commandes</button>`:''}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  PROFIL CLIENT
+// ═══════════════════════════════════════════════════════
+function renderProfile(){
+  if(!currentUser||currentUser.type!=='client'){ showView('login'); return; }
+  const u=currentUser;
+  const initials=((u.firstName||'')[0]||'')+''+((u.lastName||'')[0]||'');
+  document.getElementById('profileAvatar').textContent=initials.toUpperCase()||'?';
+  document.getElementById('profileName').textContent=(u.firstName+' '+(u.lastName||'')).trim();
+  document.getElementById('profileMeta').textContent=u.phone+(u.addr?'  ·  '+u.addr:'');
+  document.getElementById('editFirst').value=u.firstName||'';
+  document.getElementById('editLast').value=u.lastName||'';
+  document.getElementById('editPhone').value=u.phone||'';
+  document.getElementById('editAddr').value=u.addr||'';
+  document.getElementById('editPass').value='';
+  renderMyOrders();
+}
+
+function renderMyOrders(){
+  orders=DB.getOrders();
+  const myOrders=orders.filter(o=>o.clientId===currentUser.id).sort((a,b)=>b.timestamp-a.timestamp);
+  const el=document.getElementById('myOrders');
+  if(!myOrders.length){
+    el.innerHTML=`<div class="empty-state"><div class="ei">📦</div><p>Vous n'avez pas encore passé de commande.</p><br><button class="btn" onclick="showView('shop')">Découvrir la boutique</button></div>`;
+    return;
+  }
+  el.innerHTML=myOrders.map(o=>`
+    <div class="order-card">
+      <div class="order-card-head">
+        <div>
+          <span class="order-id">${o.id}</span>
+          <span class="order-date" style="margin-left:.6rem">${o.date}</span>
+        </div>
+        ${sbadge(o.status)}
+      </div>
+      <div class="order-items-preview">${o.items.map(i=>i.name+' ×'+i.qty+'m').join(' · ')}</div>
+      <div class="order-foot">
+        <span class="order-total">${o.total.toLocaleString()} FCFA</span>
+        <button class="btn btn-sm btn-outline" onclick="viewOrderDetail('${o.id}')">Voir détails</button>
+      </div>
+    </div>`).join('');
+}
+
+function switchProfileTab(tab){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',['orders','settings'][i]===tab));
+  document.getElementById('ptab-orders').classList.toggle('active',tab==='orders');
+  document.getElementById('ptab-settings').classList.toggle('active',tab==='settings');
+  if(tab==='orders') renderMyOrders();
+}
+
+function saveProfile(){
+  const first=DB.sanitize(gv('editFirst'));
+  const last=DB.sanitize(gv('editLast'));
+  const phone=DB.sanitize(gv('editPhone'));
+  const addr=DB.sanitize(gv('editAddr'));
+  const newPass=document.getElementById('editPass').value;
+  if(!first||!phone){ toast('⚠️ Prénom et téléphone requis'); return; }
+  users=DB.getUsers();
+  const idx=users.findIndex(u=>u.id===currentUser.id);
+  if(idx===-1){ toast('Erreur : compte introuvable'); return; }
+  const existing=users.find(u=>u.phone===phone&&u.id!==currentUser.id);
+  if(existing){ toast('⚠️ Ce numéro est déjà utilisé'); return; }
+  users[idx].firstName=first; users[idx].lastName=last;
+  users[idx].phone=phone; users[idx].addr=addr;
+  if(newPass){
+    if(!DB.sanitizePass(newPass)){ toast('⚠️ Mot de passe : min 6 caractères'); return; }
+    users[idx].passHash=DB.hash(newPass);
+  }
+  DB.saveUsers(users);
+  currentUser={...currentUser,firstName:first,lastName:last,phone,addr};
+  DB.saveSession(currentUser);
+  updateNavUI(); renderProfile();
+  toast('✓ Coordonnées mises à jour');
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  ADMIN
+// ═══════════════════════════════════════════════════════
+function showAdminSec(sec,btn){
+  document.querySelectorAll('.aside-item').forEach(i=>i.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const b=document.getElementById('adminBody');
+  if(sec==='dashboard') renderAdminDash(b);
+  if(sec==='products') renderAdminProd(b);
+  if(sec==='orders') renderAdminOrders(b);
+  if(sec==='clients') renderAdminClients(b);
+  if(sec==='about_edit') renderAboutEdit(b);
+}
+
+function sbadge(s){
+  const m={'Nouvelle':'s-new','En cours':'s-proc','Livrée':'s-done','Annulée':'s-cancel'};
+  return `<span class="status-pill ${m[s]||'s-new'}"><span class="sdot"></span>${s}</span>`;
+}
+
+function renderAdminDash(b){
+  orders=DB.getOrders(); users=DB.getUsers();
+  const tv=orders.reduce((s,o)=>s+o.total,0);
+  const nv=orders.filter(o=>o.status==='Nouvelle').length;
+  b.innerHTML=`<div class="admin-hdr"><h2 class="admin-title">Tableau de bord</h2></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-lbl">Commandes</div><div class="stat-val">${orders.length}</div></div>
+    <div class="stat"><div class="stat-lbl">Nouvelles</div><div class="stat-val">${nv}</div></div>
+    <div class="stat"><div class="stat-lbl">Produits</div><div class="stat-val">${products.length}</div></div>
+    <div class="stat"><div class="stat-lbl">Clients</div><div class="stat-val">${users.length}</div></div>
+    <div class="stat"><div class="stat-lbl">CA (FCFA)</div><div class="stat-val">${tv.toLocaleString()}</div></div>
+  </div>
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--nav);margin-bottom:1rem">Dernières commandes</h3>
+  ${!orders.length?`<div class="card" style="text-align:center;color:var(--muted);padding:2rem">Aucune commande reçue.</div>`:
+  `<table class="atable"><thead><tr><th>N°</th><th>Client</th><th>Total</th><th>Statut</th><th>Date</th></tr></thead><tbody>
+  ${orders.slice().sort((a,b)=>b.timestamp-a.timestamp).slice(0,5).map(o=>`<tr>
+    <td><strong>${o.id}</strong></td><td>${o.clientName}</td>
+    <td>${o.total.toLocaleString()} FCFA</td><td>${sbadge(o.status)}</td><td>${o.date}</td>
+  </tr>`).join('')}</tbody></table>`}`;
+}
+
+function renderAdminProd(b){
+  b.innerHTML=`<div class="admin-hdr"><h2 class="admin-title">Produits</h2><button class="btn btn-sm" onclick="openProdModal()">+ Ajouter</button></div>
+  <table class="atable"><thead><tr><th>Photo</th><th>Tissu</th><th>Cat.</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead><tbody>
+  ${products.map(p=>`<tr>
+    <td><img class="tthumb" src="${imgFor(p)}" alt=""></td>
+    <td><strong>${p.name}</strong></td>
+    <td><span class="badge-cat">${p.cat}</span></td>
+    <td>${p.price.toLocaleString()}</td><td>${p.stock} m</td>
+    <td style="display:flex;gap:5px">
+      <button class="btn btn-sm btn-outline" onclick="editProd(${p.id})">Modifier</button>
+      <button class="btn btn-sm btn-danger" onclick="delProd(${p.id})">✕</button>
+    </td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+function renderAdminOrders(b){
+  orders=DB.getOrders();
+  b.innerHTML=`<div class="admin-hdr"><h2 class="admin-title">Commandes reçues</h2></div>
+  ${!orders.length?`<div class="card" style="text-align:center;color:var(--muted);padding:3rem">Aucune commande reçue.</div>`:
+  `<table class="atable"><thead><tr><th>N°</th><th>Client</th><th>Tél</th><th>Ville</th><th>Total</th><th>Statut</th><th></th></tr></thead><tbody>
+  ${orders.slice().sort((a,b)=>b.timestamp-a.timestamp).map((o,i)=>`<tr>
+    <td><strong>${o.id}</strong><br><span style="font-size:10px;color:var(--muted)">${o.date}</span></td>
+    <td>${o.clientName}</td><td>${o.phone}</td><td>${o.city}</td>
+    <td><strong>${o.total.toLocaleString()}</strong></td>
+    <td><select onchange="updateOrderStatus('${o.id}',this.value)" style="border:1px solid var(--border);border-radius:6px;padding:3px 6px;font-size:11px;background:var(--beige);font-family:'Inter',sans-serif">
+      ${['Nouvelle','En cours','Livrée','Annulée'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+    </select></td>
+    <td><button class="btn btn-sm btn-outline" onclick="viewOrderDetail('${o.id}')">Détails</button></td>
+  </tr>`).join('')}</tbody></table>`}`;
+}
+
+function renderAdminClients(b){
+  users=DB.getUsers(); orders=DB.getOrders();
+  b.innerHTML=`<div class="admin-hdr"><h2 class="admin-title">Clients inscrits</h2><span style="color:var(--muted);font-size:13px">${users.length} client${users.length>1?'s':''}</span></div>
+  ${!users.length?`<div class="card" style="text-align:center;color:var(--muted);padding:3rem">Aucun client inscrit.</div>`:
+  `<table class="atable"><thead><tr><th>Nom</th><th>Téléphone</th><th>Adresse</th><th>Commandes</th><th>CA (FCFA)</th><th>Depuis</th></tr></thead><tbody>
+  ${users.map(u=>{
+    const uOrders=orders.filter(o=>o.clientId===u.id);
+    const ca=uOrders.reduce((s,o)=>s+o.total,0);
+    return `<tr>
+      <td><strong>${u.firstName} ${u.lastName||''}</strong></td>
+      <td>${u.phone}</td>
+      <td>${u.addr||'—'}</td>
+      <td>${uOrders.length}</td>
+      <td>${ca.toLocaleString()}</td>
+      <td>${u.createdAt||'—'}</td>
+    </tr>`;
+  }).join('')}</tbody></table>`}`;
+}
+
+function updateOrderStatus(ordId, status){
+  orders=DB.getOrders();
+  const o=orders.find(x=>x.id===ordId);
+  if(o){ o.status=status; DB.saveOrders(orders); toast('Statut mis à jour : '+status); }
+}
+
+function viewOrderDetail(ordId){
+  orders=DB.getOrders();
+  const o=orders.find(x=>x.id===ordId);
+  if(!o){ toast('Commande introuvable'); return; }
+  document.getElementById('ordModalContent').innerHTML=`
+    <div style="font-size:13px;color:var(--muted);line-height:1.8">
+      <p><strong style="color:var(--ink)">Client :</strong> ${o.clientName}</p>
+      <p><strong style="color:var(--ink)">Tél :</strong> ${o.phone}</p>
+      <p><strong style="color:var(--ink)">Adresse :</strong> ${o.addr||'—'}, ${o.city}</p>
+      ${o.note?`<p><strong style="color:var(--ink)">Note :</strong> ${o.note}</p>`:''}
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <strong style="color:var(--nav)">Articles commandés :</strong>
+      <div style="margin-top:7px">
+      ${o.items.map(it=>`<div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--border)">
+        <img style="width:30px;height:30px;border-radius:5px;object-fit:cover;background:var(--beige2)" src="${imgFor(it)}" alt="">
+        <span style="flex:1">${it.name} × ${it.qty}m</span>
+        <strong style="color:var(--nav)">${(it.price*it.qty).toLocaleString()} FCFA</strong>
+      </div>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0 0;font-weight:700;font-size:14px;color:var(--nav)">
+        <span>Total</span><span>${o.total.toLocaleString()} FCFA</span>
+      </div>
+      <div style="margin-top:.7rem">${sbadge(o.status)}</div>
+    </div>`;
+  openModal('ordModal');
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  PRODUITS ADMIN
+// ═══════════════════════════════════════════════════════
+function previewPhoto(e){
+  const file=e.target.files[0]; if(!file)return;
+  if(file.size>5*1024*1024){ toast('⚠️ Photo trop lourde (max 5 Mo)'); return; }
+  const r=new FileReader();
+  r.onload=ev=>{
+    pendingPhoto=ev.target.result;
+    const prev=document.getElementById('photoPreview');
+    prev.src=ev.target.result; prev.style.display='block';
+    document.getElementById('uploadPrompt').style.display='none';
+  };
+  r.readAsDataURL(file);
+}
+
+function openProdModal(id=null){
+  editingProdId=id; pendingPhoto='';
+  const p=id?products.find(x=>x.id===id):null;
+  document.getElementById('modalTitle').textContent=id?'Modifier le tissu':'Ajouter un tissu';
+  document.getElementById('mName').value=p?p.name:'';
+  document.getElementById('mCat').value=p?p.cat:'Wax';
+  document.getElementById('mPrice').value=p?p.price:'';
+  document.getElementById('mDesc').value=p?p.desc:'';
+  document.getElementById('mStock').value=p?p.stock:'';
+  const prev=document.getElementById('photoPreview'),prompt=document.getElementById('uploadPrompt');
+  if(p&&p.img){prev.src=p.img;prev.style.display='block';prompt.style.display='none';}
+  else{prev.style.display='none';prompt.style.display='block';}
+  openModal('prodModal');
+}
+function closeProdModal(){ closeModal('prodModal'); }
+
+function saveProd(){
+  const name=DB.sanitize(document.getElementById('mName').value);
+  const price=parseInt(document.getElementById('mPrice').value);
+  const stock=parseInt(document.getElementById('mStock').value);
+  if(!name||!price||!stock){ toast('⚠️ Remplissez tous les champs'); return; }
+  const data={name,cat:document.getElementById('mCat').value,price,desc:DB.sanitize(document.getElementById('mDesc').value),stock,img:pendingPhoto||''};
+  if(editingProdId){
+    const idx=products.findIndex(x=>x.id===editingProdId);
+    if(!pendingPhoto) data.img=products[idx].img;
+    products[idx]={...products[idx],...data};
+    toast('✓ Tissu modifié');
+  } else {
+    products.push({id:nextProdId++,...data});
+    toast('✓ Tissu ajouté');
+  }
+  DB.saveProducts(products);
+  closeProdModal();
+  renderAdminProd(document.getElementById('adminBody'));
+}
+function editProd(id){ openProdModal(id); }
+function delProd(id){
+  if(!confirm('Supprimer ce tissu définitivement ?'))return;
+  products=products.filter(p=>p.id!==id);
+  DB.saveProducts(products);
+  toast('Tissu supprimé');
+  renderAdminProd(document.getElementById('adminBody'));
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  PAGE À PROPOS
+// ═══════════════════════════════════════════════════════
+function startEdit(sec){
+  const display=document.getElementById(sec+'Display');
+  const edit=document.getElementById(sec+'Edit');
+  const actions=document.getElementById(sec+'Actions');
+  const btn=document.getElementById('edit'+sec[0].toUpperCase()+sec.slice(1)+'Btn');
+  edit.value=display.innerText.trim();
+  display.style.display='none'; edit.style.display='block';
+  actions.style.display='flex'; if(btn)btn.style.display='none';
+  actions.innerHTML=`<button class="btn btn-sm" onclick="saveEdit('${sec}')">Enregistrer</button>
+    <button class="btn btn-sm btn-outline" onclick="cancelEdit('${sec}')">Annuler</button>`;
+}
+
+function saveEdit(sec){
+  const display=document.getElementById(sec+'Display');
+  const edit=document.getElementById(sec+'Edit');
+  const actions=document.getElementById(sec+'Actions');
+  const btn=document.getElementById('edit'+sec[0].toUpperCase()+sec.slice(1)+'Btn');
+  const lines=edit.value.split('\n').filter(l=>l.trim());
+  display.innerHTML=lines.map(l=>`<p>${DB.sanitize(l)}</p>`).join('');
+  display.style.display='block'; edit.style.display='none';
+  actions.style.display='none'; if(btn)btn.style.display='block';
+  const about=DB.getAbout()||{}; about[sec]=edit.value; DB.saveAbout(about);
+  toast('✓ Section mise à jour');
+}
+
+function cancelEdit(sec){
+  const display=document.getElementById(sec+'Display');
+  const edit=document.getElementById(sec+'Edit');
+  const actions=document.getElementById(sec+'Actions');
+  const btn=document.getElementById('edit'+sec[0].toUpperCase()+sec.slice(1)+'Btn');
+  display.style.display='block'; edit.style.display='none';
+  actions.style.display='none'; if(btn)btn.style.display='block';
+}
+
+function renderAboutEdit(b){
+  const story=document.getElementById('storyDisplay')?.innerText||'';
+  const mission=document.getElementById('missionDisplay')?.innerText||'';
+  b.innerHTML=`<div class="admin-hdr"><h2 class="admin-title">Page À propos</h2></div>
+  <div class="card" style="margin-bottom:1.2rem">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--nav);margin-bottom:.8rem">Notre histoire</h3>
+    <textarea class="edit-area" id="aStory" style="min-height:130px">${story}</textarea>
+    <button class="btn btn-sm" style="margin-top:.8rem" onclick="adminSaveAbout('story')">Enregistrer</button>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--nav);margin-bottom:.8rem">Notre mission</h3>
+    <textarea class="edit-area" id="aMission" style="min-height:110px">${mission}</textarea>
+    <button class="btn btn-sm" style="margin-top:.8rem" onclick="adminSaveAbout('mission')">Enregistrer</button>
+  </div>`;
+}
+
+function adminSaveAbout(sec){
+  const val=document.getElementById('a'+sec[0].toUpperCase()+sec.slice(1)).value.trim();
+  const display=document.getElementById(sec+'Display');
+  if(display){const lines=val.split('\n').filter(l=>l.trim());display.innerHTML=lines.map(l=>`<p>${DB.sanitize(l)}</p>`).join('');}
+  const about=DB.getAbout()||{}; about[sec]=val; DB.saveAbout(about);
+  toast('✓ Page À propos mise à jour');
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  UTILS
+// ═══════════════════════════════════════════════════════
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ═══════════════════════════════════════════════════════
+// ██  INIT
+// ═══════════════════════════════════════════════════════
+function init(){
+  // Restaurer textes À propos depuis DB
+  const about=DB.getAbout();
+  if(about?.story){const d=document.getElementById('storyDisplay');if(d){const l=about.story.split('\n').filter(x=>x.trim());d.innerHTML=l.map(x=>`<p>${x}</p>`).join('');}}
+  if(about?.mission){const d=document.getElementById('missionDisplay');if(d){const l=about.mission.split('\n').filter(x=>x.trim());d.innerHTML=l.map(x=>`<p>${x}</p>`).join('');}}
+  updateNavUI();
+  renderProducts('Tous');
+}
+init();
+</script>
+</body>
+</html>
